@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>신미순 목사 안수식 초대장</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;500&display=swap");
+
+      /* 기본 초기화 */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-text-size-adjust: none;
+      }
+
+      body {
+        background: #f0ece6;
+        font-family: "Noto Sans KR", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+      }
+
+      /* 메인 컨테이너: PC에서는 카드 형태, 모바일에서는 100% 꽉 참 */
+      .phone-shell {
+        width: 100%;
+        max-width: 500px; /* PC용 최대 너비 */
+        margin: 0 auto;
+      }
+
+      .phone {
+        width: 100%;
+        background: #fdf9f6;
+        box-shadow: 0 8px 32px rgba(120, 100, 80, 0.12);
+        overflow: hidden;
+      }
+
+      /* 섹션 여백 설정 */
+      .section {
+        padding: 50px 16px; /* 좌우 여백을 최소화하여 너비 활용 */
+        text-align: center;
+      }
+
+      /* 모바일 대응 미디어 쿼리 */
+      @media (max-width: 768px) {
+        body {
+          background: #fdf9f6;
+        }
+        .phone-shell {
+          max-width: 100%;
+        }
+        .phone {
+          box-shadow: none;
+        }
+        .section {
+          padding: 45px 16px;
+        } /* 모바일에서 더 꽉 차게 */
+      }
+
+      /* --- 커버 섹션 --- */
+      .cover {
+        background: #f5ede8;
+        position: relative;
+        padding: 60px 16px 50px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .cover-bg-circle {
+        position: absolute;
+        border-radius: 50%;
+        background: #e8d9cf;
+        opacity: 0.4;
+        z-index: 0;
+      }
+      .cover-content {
+        position: relative;
+        z-index: 1;
+      }
+      .cover-ornament {
+        font-size: 11px;
+        letter-spacing: 5px;
+        color: #b89a8a;
+        margin-bottom: 20px;
+      }
+      .cover-eng {
+        font-family: "Noto Serif KR", serif;
+        font-size: 11px;
+        letter-spacing: 6px;
+        color: #c4a896;
+        margin-bottom: 28px;
+      }
+      .cover-floral {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto 24px;
+        display: block;
+      }
+      .cover-name {
+        font-family: "Noto Serif KR", serif;
+        font-size: 34px;
+        font-weight: 600;
+        color: #6b4a3a;
+        letter-spacing: 6px;
+        margin-bottom: 8px;
+      }
+      .cover-title {
+        font-family: "Noto Serif KR", serif;
+        font-size: 16px;
+        font-weight: 300;
+        color: #9a7060;
+        letter-spacing: 3px;
+        margin-bottom: 35px;
+      }
+      .cover-date-box {
+        display: inline-block;
+        border: 0.5px solid #c4a896;
+        padding: 12px 24px;
+        border-radius: 30px;
+        background: #fdf9f6cc;
+      }
+      .cover-date {
+        font-family: "Noto Serif KR", serif;
+        font-size: 14px;
+        color: #7a5848;
+        letter-spacing: 1px;
+      }
+
+      .divider {
+        height: 1px;
+        background: #e8ddd6;
+        margin: 0 16px;
+      }
+
+      /* --- 인사말 --- */
+      .greeting {
+        font-family: "Noto Serif KR", serif;
+        font-size: 16px;
+        line-height: 2.2;
+        color: #5c3e32;
+        word-break: keep-all;
+      }
+      .greeting .hl {
+        font-size: 19px;
+        font-weight: 400;
+        color: #8b5c48;
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      /* --- 정보 박스 --- */
+      .info-wrap {
+        background: #faf5f1;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 0.5px solid #e8ddd6;
+        text-align: left;
+      }
+      .info-item {
+        padding: 24px 18px;
+        border-bottom: 0.5px solid #efe5dd;
+        display: flex;
+        gap: 14px;
+      }
+      .info-item:last-child {
+        border-bottom: none;
+      }
+      .info-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #c4a896;
+        margin-top: 8px;
+        flex-shrink: 0;
+      }
+      .info-key {
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #c4a896;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+      .info-val {
+        font-family: "Noto Serif KR", serif;
+        font-size: 17px;
+        color: #5c3e32;
+        line-height: 1.5;
+      }
+      .info-val .big {
+        font-size: 21px;
+        font-weight: 600;
+        color: #7a4e3a;
+      }
+      .info-sub {
+        font-size: 13.5px;
+        color: #b09080;
+        margin-top: 6px;
+        line-height: 1.5;
+      }
+
+      /* --- 오시는 길 --- */
+      .map-wrap {
+        background: #fff;
+        border-radius: 12px;
+        border: 0.5px solid #e8ddd6;
+        overflow: hidden;
+        margin-top: 10px;
+      }
+      .map-header {
+        background: #f5ede8;
+        padding: 12px;
+        text-align: center;
+        font-size: 12px;
+        color: #9a7060;
+      }
+      .transport-row {
+        padding: 18px 16px;
+        border-bottom: 0.5px solid #f0e8e2;
+        text-align: left;
+      }
+      .t-title {
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: #c4a896;
+        margin-bottom: 4px;
+        font-weight: 600;
+      }
+      .t-body {
+        font-size: 14.5px;
+        color: #6b4a3a;
+        line-height: 1.6;
+      }
+
+      /* --- 계좌 정보 --- */
+      .account-wrap {
+        background: #faf5f1;
+        border: 1px dashed #c4a896;
+        border-radius: 12px;
+        padding: 30px 16px;
+      }
+      .acct-label {
+        font-size: 11px;
+        letter-spacing: 4px;
+        color: #b09080;
+        margin-bottom: 12px;
+      }
+      .acct-num {
+        font-family: "Noto Serif KR", serif;
+        font-size: 20px;
+        color: #6b4a3a;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+
+      /* --- 푸터 --- */
+      .footer-section {
+        background: #f5ede8;
+        padding: 60px 16px;
+        text-align: center;
+      }
+      .footer-name {
+        font-family: "Noto Serif KR", serif;
+        font-size: 20px;
+        color: #6b4a3a;
+        margin-bottom: 6px;
+      }
+      .footer-blessing {
+        font-family: "Noto Serif KR", serif;
+        font-size: 14px;
+        color: #9a7060;
+        line-height: 2.2;
+        font-weight: 300;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phone-shell">
+      <div class="phone">
+        <div class="cover">
+          <div
+            class="cover-bg-circle"
+            style="width: 250px; height: 250px; top: -100px; right: -80px"
+          ></div>
+          <div class="cover-content">
+            <div class="cover-ornament">✦ &nbsp;&nbsp; ✦ &nbsp;&nbsp; ✦</div>
+            <div class="cover-eng">INVITATION</div>
+
+            <svg
+              class="cover-floral"
+              viewBox="0 0 304 140"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g opacity="0.85">
+                <ellipse cx="152" cy="52" rx="18" ry="22" fill="#e8c9b8" />
+                <ellipse
+                  cx="152"
+                  cy="52"
+                  rx="18"
+                  ry="22"
+                  fill="#e8c9b8"
+                  transform="rotate(45 152 52)"
+                />
+                <ellipse
+                  cx="152"
+                  cy="52"
+                  rx="18"
+                  ry="22"
+                  fill="#e8c9b8"
+                  transform="rotate(90 152 52)"
+                />
+                <ellipse
+                  cx="152"
+                  cy="52"
+                  rx="18"
+                  ry="22"
+                  fill="#e8c9b8"
+                  transform="rotate(135 152 52)"
+                />
+                <circle cx="152" cy="52" r="10" fill="#d4a890" />
+                <ellipse cx="86" cy="72" rx="12" ry="15" fill="#dbc4b5" />
+                <circle cx="86" cy="72" r="7" fill="#c9a88e" />
+                <ellipse cx="218" cy="72" rx="12" ry="15" fill="#dbc4b5" />
+                <circle cx="218" cy="72" r="7" fill="#c9a88e" />
+                <path
+                  d="M60 100 Q90 60 130 55"
+                  stroke="#b8c8a0"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M244 100 Q214 60 174 55"
+                  stroke="#b8c8a0"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+              </g>
+            </svg>
+
+            <div class="cover-name">신 미 순</div>
+            <div class="cover-title">목사안수식 및 임직예배</div>
+            <div class="cover-date-box">
+              <div class="cover-date">
+                2026. 5. 23 &nbsp;·&nbsp; 토요일 오전 11시
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <p class="greeting">
+            <span class="hl">할렐루야</span>
+            오직 하나님의 크신 은혜로<br />
+            고통과 연단의 시간을 지나<br />
+            마침내 목사로 부르심을 받아<br />
+            임직식을 갖게 되었습니다.<br /><br />
+            함께 기도하며 동행해 주신<br />
+            소중한 분들을 모시고자 합니다.<br /><br />
+            이 자리에 함께하셔서<br />
+            기쁨을 나눠 주시기를 부탁드립니다.
+          </p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section">
+          <div class="info-wrap">
+            <div class="info-item">
+              <div class="info-dot"></div>
+              <div>
+                <div class="info-key">일 시</div>
+                <div class="info-val">
+                  <span class="big">2026. 5. 23</span><br />토요일 오전 11시
+                </div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-dot"></div>
+              <div>
+                <div class="info-key">예배 장소</div>
+                <div class="info-val">여의도순복음신안산교회 5층</div>
+                <div class="info-sub">경기도 안산시 단원구 선부광장로 17</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-dot"></div>
+              <div>
+                <div class="info-key">식사 장소</div>
+                <div class="info-val">갈비이야기</div>
+                <div class="info-sub">경기 안산시 단원구 선부광장로 15</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="map-wrap">
+            <div class="map-header">교회 약도</div>
+            <svg
+              width="100%"
+              viewBox="0 0 300 180"
+              style="background: #faf5f1; display: block"
+            >
+              <rect x="120" y="0" width="40" height="180" fill="#efe6de" />
+              <rect x="0" y="80" width="300" height="30" fill="#efe6de" />
+              <circle cx="50" cy="95" r="22" fill="#c4a896" />
+              <text
+                x="50"
+                y="100"
+                text-anchor="middle"
+                font-size="10"
+                fill="#fff"
+              >
+                선부역
+              </text>
+              <rect
+                x="140"
+                y="40"
+                width="85"
+                height="65"
+                rx="8"
+                fill="#e8d9cf"
+                stroke="#c4a896"
+              />
+              <text
+                x="182"
+                y="77"
+                text-anchor="middle"
+                font-size="10"
+                fill="#6b4a3a"
+                font-weight="bold"
+              >
+                순복음신안산
+              </text>
+            </svg>
+            <div class="transport-row">
+              <div class="t-title">지하철</div>
+              <div class="t-body">
+                서해선 <strong>선부역 1번 출구</strong> (도보 5분)
+              </div>
+            </div>
+            <div class="transport-row" style="border-bottom: none">
+              <div class="t-title">버스</div>
+              <div class="t-body"><strong>선부주공 10단지</strong> 앞 하차</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <div class="account-wrap">
+            <div class="acct-label">마음 전하실 곳</div>
+            <div style="font-size: 13px; color: #c4a896; margin-bottom: 8px">
+              농 협 은 행
+            </div>
+            <div class="acct-num">352-1125-9224-63</div>
+            <div style="font-size: 14px; color: #b09080; margin-top: 10px">
+              예금주 · 신미순
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <div class="footer-name">신 미 순 목사 드림</div>
+          <div class="footer-blessing">
+            하나님의 은혜가 귀댁에<br />
+            늘 함께하시기를 기원합니다.
+          </div>
+          <div
+            style="
+              margin-top: 30px;
+              font-size: 10px;
+              letter-spacing: 4px;
+              color: #c4a896;
+            "
+          >
+            ✦ &nbsp; ✦ &nbsp; ✦
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
