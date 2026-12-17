@@ -11,6 +11,10 @@
     />
 
     <style>
+      html {
+        touch-action: manipulation;
+      }
+
       :root {
         --cream: #f4f1e8;
         --warm-white: #fffdf7;
@@ -132,27 +136,10 @@
         color: #1f4937;
       }
 
-      .title-gold {
-        display: inline-block;
-        width: 8px;
-        height: 8px;
-        margin: 0 0 5px 7px;
-        border-radius: 50%;
-        background: #c5a15b;
-        box-shadow: 0 0 0 3px rgba(197, 161, 91, 0.16);
-      }
-
       header p {
         font-size: 13px;
         color: var(--text-light);
         line-height: 1.7;
-      }
-
-      .festive-divider {
-        margin-top: 14px;
-        color: #b4934e;
-        font-size: 13px;
-        letter-spacing: 0.22em;
       }
 
       /* 카테고리 */
@@ -437,15 +424,12 @@
         <h1>
           <span class="title-red">셀모임</span>
           <span class="title-green">나눔 질문</span>
-          <span class="title-gold"></span>
         </h1>
 
         <p>
           서로의 마음을 나누고<br />
           하나님 안에서 함께 성장해 가요.
         </p>
-
-        <div class="festive-divider">✦　❄　✦</div>
       </header>
 
       <!-- 카테고리 -->
