@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>셀모임 나눔 질문</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --cream: #f4f1e8;
+        --warm-white: #fffdf7;
+        --rose: #9f2938;
+        --gold: #c5a15b;
+        --text-dark: #203b30;
+        --text-mid: #53665a;
+        --text-light: #8a9388;
+        --evergreen: #285640;
+        --shadow-soft: 0 4px 24px rgba(32, 59, 48, 0.08);
+        --shadow-card: 0 10px 36px rgba(32, 59, 48, 0.14);
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Noto Sans KR", sans-serif;
+        background: linear-gradient(180deg, #f7f4eb 0%, #edf1e9 100%);
+        color: var(--text-dark);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .bg-decor {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .petal {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.22;
+        filter: blur(1px);
+      }
+
+      .petal-1 {
+        width: 260px;
+        height: 260px;
+        background: radial-gradient(circle, #d8b96e, transparent 72%);
+        top: -90px;
+        right: -70px;
+      }
+
+      .petal-2 {
+        width: 230px;
+        height: 230px;
+        background: radial-gradient(circle, #9eb9a0, transparent 72%);
+        bottom: 8%;
+        left: -90px;
+      }
+
+      .petal-3 {
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(circle, #b99a5a, transparent 72%);
+        top: 38%;
+        right: -45px;
+      }
+
+      .petal-4 {
+        width: 190px;
+        height: 190px;
+        background: radial-gradient(circle, #9eb9a0, transparent 72%);
+        bottom: -80px;
+        right: 10%;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 40px 20px 60px;
+      }
+
+      /* 헤더 */
+
+      header {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .header-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #285640, #173d30);
+        border: 1px solid rgba(197, 161, 91, 0.65);
+        box-shadow: 0 4px 14px rgba(33, 75, 58, 0.18);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        padding: 5px 16px;
+        border-radius: 50px;
+        margin-bottom: 14px;
+      }
+
+      header h1 {
+        font-family: "Noto Serif KR", serif;
+        font-size: clamp(22px, 5vw, 30px);
+        font-weight: 700;
+        line-height: 1.5;
+        margin-bottom: 8px;
+        white-space: nowrap;
+      }
+
+      .title-red {
+        color: #a52d36;
+      }
+
+      .title-green {
+        color: #1f4937;
+      }
+
+      .title-gold {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin: 0 0 5px 7px;
+        border-radius: 50%;
+        background: #c5a15b;
+        box-shadow: 0 0 0 3px rgba(197, 161, 91, 0.16);
+      }
+
+      header p {
+        font-size: 13px;
+        color: var(--text-light);
+        line-height: 1.7;
+      }
+
+      .festive-divider {
+        margin-top: 14px;
+        color: #b4934e;
+        font-size: 13px;
+        letter-spacing: 0.22em;
+      }
+
+      /* 카테고리 */
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      .cat-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        padding: 14px 7px;
+        border: 1px solid #e5e2d5;
+        border-radius: var(--radius);
+        background: var(--warm-white);
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-mid);
+        box-shadow: var(--shadow-soft);
+        transition: all 0.22s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .cat-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-card);
+      }
+
+      .cat-btn.active {
+        border: 1.5px solid currentColor;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-card);
+      }
+
+      .cat-btn .emoji {
+        font-size: 23px;
+        line-height: 1;
+      }
+
+      .cat-btn[data-cat="셀"] {
+        color: #285640;
+      }
+
+      .cat-btn[data-cat="셀"].active {
+        background: #e5eee5;
+        border-color: #47765b;
+      }
+
+      .cat-btn[data-cat="교회"] {
+        color: #9f2938;
+      }
+
+      .cat-btn[data-cat="교회"].active {
+        background: #f4eee0;
+        border-color: #9f2938;
+      }
+
+      .cat-btn[data-cat="신앙"] {
+        color: #9b783b;
+      }
+
+      .cat-btn[data-cat="신앙"].active {
+        background: #f5efdf;
+        border-color: #c5a15b;
+      }
+
+      .cat-btn[data-cat="비전과성장"] {
+        color: #647a9a;
+      }
+
+      .cat-btn[data-cat="비전과성장"].active {
+        background: #edf0f5;
+        border-color: #8294b0;
+      }
+
+      .cat-btn[data-cat="삶과감사"] {
+        color: #75875b;
+      }
+
+      .cat-btn[data-cat="삶과감사"].active {
+        background: #edf1e5;
+        border-color: #87996a;
+      }
+
+      .cat-btn[data-cat="전체"] {
+        color: #9f2938;
+      }
+
+      .cat-btn[data-cat="전체"].active {
+        background: #f4eee0;
+        border-color: #9f2938;
+      }
+
+      /* 질문 카드 */
+
+      .card-wrap {
+        perspective: 1000px;
+        margin-bottom: 22px;
+      }
+
+      .question-card {
+        background: linear-gradient(145deg, #fffef9, #fbfaf2);
+        border: 1px solid rgba(197, 161, 91, 0.35);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-card);
+        padding: 36px 28px;
+        min-height: 230px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.25s,
+          opacity 0.25s;
+      }
+
+      .question-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          #9f2938 0%,
+          #c5a15b 48%,
+          #285640 100%
+        );
+      }
+
+      .question-card.flip-out {
+        transform: rotateX(12deg) scale(0.97);
+        opacity: 0;
+      }
+
+      .question-card.flip-in {
+        animation: flipIn 0.3s ease forwards;
+      }
+
+      @keyframes flipIn {
+        from {
+          transform: rotateX(-12deg) scale(0.97);
+          opacity: 0;
+        }
+        to {
+          transform: rotateX(0) scale(1);
+          opacity: 1;
+        }
+      }
+
+      .intro-state .big-emoji {
+        font-size: 45px;
+        margin-bottom: 14px;
+        display: block;
+      }
+
+      .intro-state h2 {
+        font-family: "Noto Serif KR", serif;
+        font-size: 18px;
+        margin-bottom: 9px;
+      }
+
+      .intro-state p {
+        font-size: 13px;
+        color: var(--text-light);
+        line-height: 1.8;
+      }
+
+      .question-state {
+        display: none;
+        width: 100%;
+      }
+
+      .q-category-tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        padding: 4px 13px;
+        border-radius: 50px;
+        background: #e7eee5;
+        color: #285640;
+        border: 1px solid #c9d8c8;
+        margin-bottom: 17px;
+      }
+
+      .q-text {
+        font-family: "Noto Serif KR", serif;
+        font-size: clamp(16px, 4vw, 20px);
+        font-weight: 600;
+        color: var(--text-dark);
+        line-height: 1.75;
+        word-break: keep-all;
+      }
+
+      .q-hint {
+        font-size: 11px;
+        color: #a3a79f;
+        margin-top: 18px;
+      }
+
+      /* 질문 뽑기 버튼 */
+
+      .btn-redraw {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        border: 1px solid #c5a15b;
+        border-radius: 50px;
+        background: linear-gradient(135deg, #a52d36 0%, #7d202b 100%);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 5px 20px rgba(33, 75, 58, 0.22);
+        transition: all 0.2s ease;
+      }
+
+      .btn-redraw:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(33, 75, 58, 0.28);
+      }
+
+      .btn-redraw:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      footer {
+        text-align: center;
+        color: var(--text-light);
+        margin-top: 36px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 400px) {
+        .container {
+          padding: 32px 16px 45px;
+        }
+
+        .category-grid {
+          gap: 8px;
+        }
+
+        .cat-btn {
+          padding: 12px 5px;
+          font-size: 11px;
+        }
+
+        .question-card {
+          min-height: 215px;
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="bg-decor">
+      <div class="petal petal-1"></div>
+      <div class="petal petal-2"></div>
+      <div class="petal petal-3"></div>
+      <div class="petal petal-4"></div>
+    </div>
+
+    <main class="container">
+      <!-- 헤더 -->
+      <header>
+        <div class="header-badge">CELL COMMUNITY</div>
+
+        <h1>
+          <span class="title-red">셀모임</span>
+          <span class="title-green">나눔 질문</span>
+          <span class="title-gold"></span>
+        </h1>
+
+        <p>
+          서로의 마음을 나누고<br />
+          하나님 안에서 함께 성장해 가요.
+        </p>
+
+        <div class="festive-divider">✦　❄　✦</div>
+      </header>
+
+      <!-- 카테고리 -->
+      <div class="category-grid">
+        <button class="cat-btn" data-cat="셀">
+          <span class="emoji">🤝</span>
+          셀
+        </button>
+
+        <button class="cat-btn" data-cat="교회">
+          <span class="emoji">⛪</span>
+          교회
+        </button>
+
+        <button class="cat-btn" data-cat="신앙">
+          <span class="emoji">✨</span>
+          신앙
+        </button>
+
+        <button class="cat-btn" data-cat="비전과성장">
+          <span class="emoji">🌱</span>
+          비전과 성장
+        </button>
+
+        <button class="cat-btn" data-cat="삶과감사">
+          <span class="emoji">🌷</span>
+          삶과 감사
+        </button>
+
+        <button class="cat-btn" data-cat="전체">
+          <span class="emoji">🎲</span>
+          전체
+        </button>
+      </div>
+
+      <!-- 질문 카드 -->
+      <div class="card-wrap">
+        <div class="question-card" id="questionCard">
+          <div class="intro-state" id="introState">
+            <span class="big-emoji">🌿</span>
+            <h2>따뜻한 마음을 나눠요</h2>
+            <p>
+              카테고리를 선택하고<br />
+              질문을 하나씩 나눠보세요.
+            </p>
+          </div>
+
+          <div class="question-state" id="questionState">
+            <div class="q-category-tag" id="categoryTag"></div>
+            <div class="q-text" id="questionText"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 질문 뽑기 -->
+      <button class="btn-redraw" id="redrawBtn" disabled>🎲 질문 뽑기</button>
+
+      <footer>CELL COMMUNITY · GROWING TOGETHER IN GOD</footer>
+    </main>
+
+    <script>
+      /* =================================
+       질문 데이터
+    ================================= */
+
+      const questions = {
+        셀: [
+          "셀 공동체에서 기대하는 것은 무엇인가요?",
+          "셀원들과 함께 꼭 해보고 싶은 활동이나 교제가 있나요?",
+          "우리 셀이 더욱 사랑하고 하나 되는 공동체가 되려면 무엇이 필요할까요?",
+          "앞으로 우리 셀 공동체가 함께 이루어 갔으면 하는 기도 제목이나 비전은 무엇인가요?",
+          "앞으로 1년 후 우리 셀이 어떤 공동체로 성장해 있길 바라나요?",
+          "내가 힘들 때 셀 식구들에게 어떤 도움을 받고 싶나요?",
+          "내가 다른 셀원들에게 베풀 수 있는 사랑은 무엇인가요?",
+          "앞으로 우리 셀이 하나님 안에서 함께 실천했으면 하는 믿음의 모습은 무엇인가요?",
+          "내가 생각하는 좋은 셀 공동체란 어떤 공동체인가요?",
+          "이전에 경험했던 셀 공동체나 모임 중 기억에 남는 따뜻한 경험이 있나요?",
+        ],
+
+        교회: [
+          "나는 사람들과 함께 있을 때 에너지를 얻는 편인가요, 아니면 혼자 있을 때 회복되는 편인가요?",
+          "내가 앞으로 공동체 안에서 해보고 싶은 활동이나 섬김은 어떤 건가요?",
+          "누군가 나에게 먼저 다가와 주었을 때 기억에 남는 경험이 있나요?",
+          "공동체 안에서 내가 받은 작은 친절이나 배려 중 기억나는 것이 있나요?",
+          "서로를 더 깊이 이해하기 위해 필요한 것은 무엇이라고 생각하나요?",
+          "요즘 공동체 안에서 내가 가장 편안함을 느끼는 순간은 언제인가요? 반대로 어색하거나 거리감을 느끼는 순간은 언제인가요?",
+          "나는 공동체 안에서 주로 '받는 사람'인가요, '주는 사람'인가요?",
+          "공동체의 연합을 위해 내가 내려놓아야 할 태도 하나는 무엇인가요?",
+          "교회 공동체 안에서 가장 중요하다고 생각하는 가치는 무엇인가요?",
+          "교회 안에서 누군가에게 사랑받고 있다고 느꼈던 순간이 있나요?",
+        ],
+
+        신앙: [
+          "최근 하나님께서 내게 주신 은혜나 깨달음은 무엇인가요?",
+          "요즘 나의 기도 제목은 무엇인가요?",
+          "신앙생활 중 가장 하나님과 가까움을 느꼈던 순간은 언제인가요?",
+          "하나님께서 지금 내 삶에서 이루고 계신 일은 무엇이라고 생각하나요?",
+          "마음에 간직하고 있는 성경 구절은 무엇인가요?",
+          "최근 하나님께 감사했던 순간은 언제인가요?",
+          "내 삶에서 하나님이 함께하신다고 느꼈던 순간은 언제인가요?",
+          "찬양을 들을 때 가장 큰 위로를 받는 찬양곡은 무엇인가요?",
+          "신앙생활을 하면서 꼭 극복하고 싶은 습관이나 약점이 있나요?",
+          "힘든 순간에 나의 믿음을 지켜주는 것은 무엇인가요?",
+          "앞으로 하나님과 어떤 관계로 성장해 가고 싶나요?",
+          "지금 하나님께 가장 묻고 싶은 질문이 있다면 무엇인가요?",
+        ],
+
+        비전과성장: [
+          "하나님께서 내게 주신 달란트는 무엇이라고 생각하나요?",
+          "올해 하나님 안에서 이루고 싶은 목표는 무엇인가요?",
+          "하나님께서 나를 통해 이루시길 바라는 비전은 무엇인가요?",
+          "앞으로 공동체 안에서 어떤 모습으로 성장하고 싶나요?",
+          "나를 성장하게 한 공동체의 한마디나 사건이 있다면 무엇인가요?",
+          "5년 후 나는 어떤 모습으로 살아가고 있을까요?",
+          "실패가 두렵지만 언젠가 꼭 도전해 보고 싶은 일이 있나요?",
+          "앞으로 신앙적으로나 인격적으로 어떤 사람이 되고 싶나요?",
+          "나에게 영향을 주거나 닮고 싶은 사람이 있나요?",
+        ],
+
+        삶과감사: [
+          "요즘 나를 가장 기쁘게 하는 일은 무엇인가요?",
+          "최근 감사했던 일 한 가지를 나눠주세요.",
+          "함께 사역하는 팀원들에게 전하고 싶은 감사의 말이 있다면 무엇인가요?",
+          "최근 하나님께서 내 삶에 주셨다고 느낀 작은 은혜가 있나요?",
+          "서로를 위해 기도해 주고 싶은 제목은 무엇인가요?",
+          "돌이켜보면 힘들었지만 지금은 감사하게 느껴지는 일이 있나요?",
+          "힘들거나 지칠 때 나는 무엇을 통해 다시 힘을 얻나요?",
+          "지금의 나에게 하나님이 한마디 말씀해 주신다면 어떤 말씀일 것 같나요?",
+        ],
+      };
+
+      /* =================================
+       카테고리 이름
+    ================================= */
+
+      const catLabel = {
+        셀: "🤝 셀 공동체",
+        교회: "⛪ 교회",
+        신앙: "✨ 신앙",
+        비전과성장: "🌱 비전과 성장",
+        삶과감사: "🌷 삶과 감사",
+        전체: "🎲 전체 랜덤",
+      };
+
+      /* =================================
+       상태 변수
+    ================================= */
+
+      let currentCat = null;
+      let pool = [];
+      let history = [];
+      let currentIndex = -1;
+
+      const card = document.getElementById("questionCard");
+      const introState = document.getElementById("introState");
+      const questionState = document.getElementById("questionState");
+      const redrawBtn = document.getElementById("redrawBtn");
+
+      /* =================================
+       랜덤 셔플
+    ================================= */
+
+      function shuffle(array) {
+        const result = [...array];
+
+        for (let i = result.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [result[i], result[j]] = [result[j], result[i]];
+        }
+
+        return result;
+      }
+
+      /* =================================
+       카테고리 선택
+    ================================= */
+
+      function selectCategory(cat) {
+        currentCat = cat;
+
+        if (cat === "전체") {
+          pool = Object.entries(questions).flatMap(([category, list]) =>
+            list.map((question) => ({ category, question })),
+          );
+        } else {
+          pool = questions[cat].map((question) => ({
+            category: cat,
+            question,
+          }));
+        }
+
+        pool = shuffle(pool);
+
+        history = [];
+        currentIndex = -1;
+
+        // 활성 카테고리 표시
+        document.querySelectorAll(".cat-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.cat === cat);
+        });
+
+        redrawBtn.disabled = false;
+        redrawBtn.textContent = "🎲 질문 뽑기";
+
+        // 첫 질문 자동 표시
+        drawQuestion();
+      }
+
+      /* =================================
+       질문 표시
+    ================================= */
+
+      function showQuestion(index) {
+        if (index < 0 || index >= history.length) return;
+
+        currentIndex = index;
+
+        const picked = history[currentIndex];
+
+        introState.style.display = "none";
+        questionState.style.display = "block";
+
+        document.getElementById("categoryTag").textContent =
+          catLabel[picked.category];
+
+        document.getElementById("questionText").textContent = picked.question;
+
+        // 버튼 상태
+        redrawBtn.disabled = false;
+
+        if (currentIndex < history.length - 1) {
+          redrawBtn.textContent = "🎲 다음 질문 보기";
+        } else if (history.length >= pool.length) {
+          redrawBtn.textContent = "↻ 다시 시작하기";
+        } else {
+          redrawBtn.textContent = "🎲 질문 뽑기";
+        }
+
+        // 애니메이션
+        card.classList.remove("flip-out", "flip-in");
+        void card.offsetWidth;
+        card.classList.add("flip-in");
+      }
+
+      /* =================================
+       질문 뽑기
+    ================================= */
+
+      function drawQuestion() {
+        if (!currentCat || pool.length === 0) return;
+
+        // 이전 질문을 보고 있었다면 다음 기록으로 이동
+        if (currentIndex < history.length - 1) {
+          showQuestion(currentIndex + 1);
+          return;
+        }
+
+        // 모든 질문을 소진하면 다시 셔플
+        if (history.length >= pool.length) {
+          pool = shuffle(pool);
+          history = [];
+          currentIndex = -1;
+        }
+
+        // 다음 질문 추가
+        history.push(pool[history.length]);
+
+        showQuestion(history.length - 1);
+      }
+
+      /* =================================
+       이벤트
+    ================================= */
+
+      document.querySelectorAll(".cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectCategory(btn.dataset.cat);
+        });
+      });
+
+      redrawBtn.addEventListener("click", drawQuestion);
+    </script>
+  </body>
+</html>
